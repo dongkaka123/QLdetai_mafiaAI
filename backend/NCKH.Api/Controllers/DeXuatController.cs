@@ -276,3 +276,19 @@ UPDATE dbo.DETAI
         return Ok(new { thongBao = $"Đã lưu kết luận thẩm định phiếu đề xuất {id}." });
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (DeXuatController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Validate thêm cho 1 trường trong LapPhieu / SuaPhieu:
+ *    - Bắt buộc nhập Bộ môn / Mục tiêu: đổi KiemTraNhap.TuyChon(...) -> KiemTraNhap.BatBuoc(...)
+ *    - Kiểm tra độ dài tối thiểu:
+ *      if (d.TenDeTai.Length < 10)
+ *          throw LoiNghiepVu.NhapSai("Tên đề tài phải có ít nhất 10 ký tự.");
+ *
+ * 2) Thêm tham số lọc mới ở DanhSach([FromQuery] string? tenTruong):
+ *    - Thêm vào WHERE: AND (@tenTruong IS NULL OR ...)
+ *    - Truyền tham số: tenTruong = DinhDang.Gon(tenTruong)
+ *    (Nhớ Restart Backend Ctrl+Shift+F5 trong Visual Studio sau khi sửa.)
+ * ===================================================================== */

@@ -223,3 +223,16 @@ UPDATE dbo.CT_PHIEUTIENDO SET KetQuaTienDo = @KetQuaTienDo, GhiChu = @GhiChu, Ph
         return Ok(new { thongBao = $"Đã lưu kết luận thẩm định phiếu tiến độ {id}." });
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (TienDoController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Validate thêm trường trong LapPhieu / SuaPhieu:
+ *    - Bắt buộc nhập nội dung tiến độ: đổi TuyChon(d.KetQuaTienDo, ...) -> BatBuoc(d.KetQuaTienDo, ...)
+ *    - Ràng buộc phần trăm:
+ *      if (d.PhanTramThucTe < 0 || d.PhanTramThucTe > 100)
+ *          throw LoiNghiepVu.NhapSai("Phần trăm thực tế phải nằm trong khoảng 0 đến 100.");
+ *
+ * 2) Thêm tham số lọc mới ở DanhSach([FromQuery] ...): thêm vào WHERE + object tham số Dapper.
+ * ===================================================================== */

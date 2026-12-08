@@ -113,3 +113,15 @@ function FormLapTienDo({ onXong, onHuy }: { onXong: (ma: string) => void; onHuy:
     </div>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (TienDo.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thêm / bớt cột trong cotChiTiet hoặc cotDanhSachThem:
+ *    { tieuDe: 'Ghi chú', o: (d) => d.GhiChu },
+ *
+ * 2) Bắt buộc nhập "Kết quả tiến độ" trên form lập/sửa:
+ *    - Thêm batBuoc: true vào truongSua cho khoa 'KetQuaTienDo'
+ *    - Đồng bộ đổi TuyChon -> BatBuoc ở TienDoController.cs
+ * ===================================================================== */

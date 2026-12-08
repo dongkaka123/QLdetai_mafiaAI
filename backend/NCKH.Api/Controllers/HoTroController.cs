@@ -179,3 +179,17 @@ UPDATE dbo.KIEMTRATAICHO SET PhanTramKiemTra = @phanTram, KetLuan = @ketLuan, Ki
         return Ok(new { thongBao = $"Đã lưu kết luận phiếu kiểm tra {id}." });
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (HoTroController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Thêm cột hiển thị ở bảng cảnh báo: bổ sung cột vào SELECT của CanhBao()
+ *    (ví dụ d.CanBoHD, d.BoMon sau khi JOIN dbo.DETAI).
+ *
+ * 2) Validate thêm khi ghi kết luận kiểm tra tại chỗ (KetLuanKiemTra):
+ *    if (ketLuan.Length < 10)
+ *        throw LoiNghiepVu.NhapSai("Nội dung kết luận kiểm tra quá ngắn (tối thiểu 10 ký tự).");
+ *
+ * 3) Đổi ngưỡng cảnh báo 20 / 10 điểm %: chạy ALTER VIEW dbo.vw_DoLechTienDo trong SQL Server.
+ * ===================================================================== */

@@ -3,7 +3,7 @@ import {
   type ReactNode
 } from 'react';
 import { api, LoiApi, type Dong } from './api';
-import { TEN_KET_LUAN } from './dinhDang';
+import { TEN_KET_LUAN, tenChucNang } from './dinhDang';
 
 // =====================================================================
 // Bảng dữ liệu — tiêu đề cột luôn là tiếng Việt, không hiện tên cột CSDL
@@ -271,6 +271,16 @@ export function NhanTrangThai({ gt }: { gt: string | null | undefined }) {
     : /Đã nghiệm thu|Đã duyệt|đạt$/.test(gt) ? 'xanh'
     : /Đang thực hiện/.test(gt) ? 'lam' : 'xam';
   return <span className={`nhan ${lop}`}>{gt}</span>;
+}
+
+// =====================================================================
+// Chức năng trong nhật ký: tên tiếng Việt, mã nhỏ bên dưới (tooltip cũng ghi mã)
+// =====================================================================
+export function OChucNang({ ma }: { ma: string | null | undefined }) {
+  if (!ma) return null;
+  const ten = tenChucNang(ma);
+  if (ten === ma) return <span>{ma}</span>;
+  return <div title={`Mã chức năng ${ma}`}>{ten}<small className="khoi">{ma}</small></div>;
 }
 
 // =====================================================================

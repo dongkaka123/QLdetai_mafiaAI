@@ -34,8 +34,7 @@ export default function TraCuu() {
     <div className="trang">
       <h1>Tra cứu đề tài</h1>
       <p className="mo-ta">
-        Tra cứu đề tài toàn Học viện. Bấm vào một dòng để xem hồ sơ xuyên suốt:
-        đề xuất → đăng ký → kế hoạch → tiến độ → nghiệm thu → kiểm tra tại chỗ.
+        Tra cứu đề tài toàn Học viện
       </p>
       <The tieuDe="Bộ lọc">
         <form className="hang-loc" onSubmit={(e) => { e.preventDefault(); setTuKhoa(tuKhoaNhap.trim()); pt.datTrang(1); }}>
@@ -219,3 +218,24 @@ export function HoSoDeTai({ id, onDong, onThayDoi }: { id: string; onDong: () =>
     </HopThoai>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (TraCuu.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thêm / bớt cột trong <Bang cot={[ ... ]} />:
+ *    { tieuDe: 'Bộ môn', o: (d) => d.BoMon },
+ *
+ * 2) Thêm dòng Tổng ở chân bảng (prop chan của <Bang>):
+ *    chan={ds.duLieu && <tr><td colSpan={6}><b>Tổng số đề tài (toàn bộ kết quả lọc)</b></td><td className="phai"><b>{ds.duLieu.tongSo}</b></td></tr>}
+ *
+ * 3) Thêm nhãn tổng trên đầu thẻ hoặc thanh lọc:
+ *    <span className="thong-tin-phu">Tổng: <b>{ds.duLieu?.tongSo ?? 0}</b> đề tài</span>
+ *
+ * 4) Thêm 1 bộ lọc mới (vd. boMon):
+ *    - const [boMon, setBoMon] = useState('');
+ *    - Thêm boMon vào chuỗi khóa của usePhanTrang(...) để đổi lọc tự về trang 1
+ *    - Truyền boMon vào thamSo({ ..., boMon }) và thêm [FromQuery] string? boMon ở DeTaiController.cs
+ *    - Thêm ô nhập vào <div className="hang-loc">:
+ *      <label className="truong ngang"><span>Bộ môn</span><input value={boMon} onChange={(e) => setBoMon(e.target.value)} /></label>
+ * ===================================================================== */

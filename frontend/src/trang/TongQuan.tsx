@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api, thamSo, type Dong, type TrangDuLieu } from '../api';
 import { diem, ngay, ngayGio, phanTram, TEN_NHOM } from '../dinhDang';
 import { useQuyen } from '../phien';
-import { Bang, ChonNamHoc, HopLoi, NhanTrangThai, The, ThongTinLuoi, useNamHoc, useTai } from '../thanhPhan';
+import { Bang, ChonNamHoc, HopLoi, NhanTrangThai, OChucNang, The, ThongTinLuoi, useNamHoc, useTai } from '../thanhPhan';
 
 /** Các loại phiếu người dùng được xem (theo ma trận quyền; API vẫn kiểm tra lại). */
 function loaiPhieuDuocXem(q: ReturnType<typeof useQuyen>) {
@@ -77,12 +77,14 @@ export default function TongQuan() {
       <The tieuDe={`Đề tài theo trạng thái${idNamHoc ? ` — năm học ${idNamHoc}` : ''}`}
         phai={<a className="nut phu" href="#/tracuu">Tra cứu chi tiết</a>}>
         <HopLoi loi={deTai.loi} />
+        <div style={{maxWidth: 480}}>
         <Bang dong={deTai.loi ? [] : (deTai.duLieu ? theoTrangThai : undefined)} khoa={([t]) => t} rong="Chưa có đề tài."
           cot={[
             { tieuDe: 'Trạng thái', o: ([t]) => <NhanTrangThai gt={t} /> },
             { tieuDe: 'Số đề tài', o: ([, n]) => <b>{n}</b>, canPhai: true }
           ]}
           chan={theoTrangThai.length > 0 && <tr><td><b>Cộng</b></td><td className="phai"><b>{deTai.duLieu?.tongSo}</b></td></tr>} />
+        </div>
       </The>
 
       {q.laN3 && <TongQuanQuanTri />}
@@ -108,7 +110,7 @@ function TongQuanQuanTri() {
           cot={[
             { tieuDe: 'Thời gian', o: (d) => ngayGio(d.ThoiGian) },
             { tieuDe: 'Người dùng', o: (d) => d.TenDangNhap ?? d.ID_NguoiDung },
-            { tieuDe: 'Chức năng', o: (d) => d.MaChucNang },
+            { tieuDe: 'Chức năng', o: (d) => <OChucNang ma={d.MaChucNang} /> },
             { tieuDe: 'Hành động', o: (d) => d.HanhDong },
             { tieuDe: 'Kết quả', o: (d) => <span className={`nhan ${d.KetQua === 'Thành công' ? 'xanh' : 'do'}`}>{d.KetQua}</span> },
             { tieuDe: 'Nội dung', o: (d) => <div className="o-dai">{d.NoiDung}</div> }
@@ -117,3 +119,17 @@ function TongQuanQuanTri() {
     </>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (TongQuan.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thu gọn bảng 2 cột "Đề tài theo trạng thái":
+ *    Bọc <Bang ... /> bằng <div style={{ maxWidth: 480 }}> ... </div>
+ *
+ * 2) Thêm cột Tỷ lệ % vào mảng cot={[ ... ]} của bảng trạng thái:
+ *    { tieuDe: 'Tỷ lệ', o: ([, n]) => `${Math.round((n * 100) / Math.max(1, deTai.duLieu?.tongSo ?? 1))}%`, canPhai: true }
+ *
+ * 3) Thêm 1 ô số liệu vào <div className="o-so-lieu">:
+ *    <a className="so-lieu xanh" href="#/tracuu"><b>{deTai.duLieu?.tongSo ?? 0}</b><span>Tổng đề tài</span></a>
+ * ===================================================================== */

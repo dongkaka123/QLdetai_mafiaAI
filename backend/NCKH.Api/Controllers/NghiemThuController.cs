@@ -257,3 +257,16 @@ SELECT ID_DeTai, DiemTrungBinh FROM dbo.CT_PHIEUNGHIEMTHU
         return Ok(new { thongBao = $"Đã lưu kết luận thẩm định phiếu nghiệm thu {id}." });
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (NghiemThuController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Validate thêm trường trong LapPhieu / SuaPhieu:
+ *    - Bắt buộc nhập kết quả nghiệm thu: đổi TuyChon(d.KetQuaNghiemThu, ...) -> BatBuoc(...)
+ *    - Chặn điểm ngoài miền hoặc đổi ngưỡng điểm đạt:
+ *      if (d.DiemTrungBinh < 0 || d.DiemTrungBinh > 10)
+ *          throw LoiNghiepVu.NhapSai("Điểm trung bình phải nằm trong khoảng 0 đến 10.");
+ *
+ * 2) Thêm tham số lọc mới ở DanhSach([FromQuery] ...): thêm vào WHERE + object tham số Dapper.
+ * ===================================================================== */

@@ -207,3 +207,18 @@ UPDATE dbo.DETAI
         return Ok(new { thongBao = $"Đã cập nhật hồ sơ đề tài {id}." });
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (DeTaiController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Trả thêm cột ra màn hình Tra cứu: thêm tên cột vào câu SELECT trong hàm TraCuu().
+ *
+ * 2) Thêm 1 bộ lọc mới ở TraCuu([FromQuery] string? boMon):
+ *    - Thêm vào WHERE: AND (@boMon IS NULL OR d.BoMon LIKE N'%' + @boMon + N'%')
+ *    - Truyền tham số: boMon = DinhDang.Gon(boMon)
+ *
+ * 3) Validate thêm khi N2 sửa hồ sơ đề tài (SuaHoSo):
+ *    if (tenDeTai.Length < 10)
+ *        throw LoiNghiepVu.NhapSai("Tên đề tài phải có ít nhất 10 ký tự.");
+ * ===================================================================== */

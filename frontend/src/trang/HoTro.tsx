@@ -190,3 +190,20 @@ function HopGhiKetLuan({ phieu, onDong, onXong }: { phieu: Dong; onDong: () => v
     </HopThoai>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (HoTro.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Đổi mức cảnh báo mặc định khi mở trang:
+ *    Sửa useState<string[]>(['Đỏ', 'Vàng']) -> ['Đỏ', 'Vàng', 'Xanh'] (hoặc cả 4 mức)
+ *
+ * 2) Thêm / bớt cột trong bảng cảnh báo hoặc bảng phiếu kiểm tra:
+ *    { tieuDe: 'Cán bộ HD', o: (d) => d.CanBoHD },  (nhớ có cột trong SELECT ở HoTroController.cs)
+ *
+ * 3) Thêm nhãn tổng số bản ghi lọc được cạnh Đỏ / Vàng:
+ *    <span className="thong-tin-phu">Tổng dòng lọc: <b>{cb.duLieu?.tongSo ?? 0}</b></span>
+ *
+ * 4) Thêm dòng Tổng ở chân bảng cảnh báo:
+ *    chan={cb.duLieu && <tr><td colSpan={9}><b>Tổng cảnh báo</b></td><td className="phai"><b>{cb.duLieu.tongSo}</b></td></tr>}
+ * ===================================================================== */

@@ -8,7 +8,7 @@ createRoot(document.getElementById('goc')!).render(
   <StrictMode>
     <ThongBaoProvider>
       <XacNhanProvider>
-        <App />
+        <App/>
       </XacNhanProvider>
     </ThongBaoProvider>
   </StrictMode>

@@ -729,3 +729,20 @@ UPDATE dbo.LICHSU_SAOLUU SET KetQuaKiemTra = @ketQua, NgayKiemTra = @ngay, ID_Ng
         return Ok(kq);
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (QuanTriController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Validate thêm cho Tài khoản (TaoTaiKhoan / SuaTaiKhoan):
+ *    - Kiểm tra định dạng số điện thoại:
+ *      if (sdt != null && !Regex.IsMatch(sdt, @"^0\d{9,10}$"))
+ *          throw LoiNghiepVu.NhapSai("Số điện thoại phải gồm 10–11 chữ số và bắt đầu bằng 0.");
+ *    - Đổi độ dài mật khẩu tối thiểu: sửa điều kiện matKhau.Length < 6 -> < 8.
+ *
+ * 2) Validate thêm cho Khoa / Đơn vị / Năm học:
+ *    - Dùng KiemTraNhap.BatBuoc(...) hoặc throw LoiNghiepVu.NhapSai("...").
+ *
+ * 3) Thêm tham số lọc mới ở DanhSachTaiKhoan / XemNhatKy:
+ *    - Thêm [FromQuery] string? locMoi, thêm AND (@locMoi IS NULL OR ...) vào WHERE.
+ * ===================================================================== */

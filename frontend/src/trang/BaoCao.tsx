@@ -163,3 +163,17 @@ export default function BaoCao() {
     </div>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (BaoCao.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thêm / bớt cột bảng chi tiết: chỉnh mảng COT_DANH_SACH.mb05 / mb06 / mb07
+ *    { tieuDe: 'Bộ môn', o: (d) => d.BoMon },
+ *
+ * 2) Thêm / bớt cột số bảng tổng hợp theo Khoa (tự động cộng ở dòng Cộng):
+ *    Chỉnh mảng COT_SO.mb05 / mb06 / mb07 dạng ['Tiêu đề cột', 'TenTruongApi']
+ *
+ * 3) Thêm nhãn tổng số đề tài ở đầu bảng chi tiết:
+ *    <span className="thong-tin-phu">Tổng: <b>{ds.duLieu?.tongSo ?? 0}</b> dòng</span>
+ * ===================================================================== */

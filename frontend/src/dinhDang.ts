@@ -66,3 +66,43 @@ export const TEN_NHOM: Record<string, string> = {
   N2: 'N2 — Quản lý vòng đời đề tài',
   N3: 'N3 — Quản trị hệ thống'
 };
+
+/**
+ * Tên tiếng Việt của mã chức năng ghi trong NHATKY.MaChucNang — khớp DuLieu/MaChucNang.cs ở backend.
+ * Thứ tự khai báo cũng là thứ tự hiện trong ô chọn lọc nhật ký. Mã 02.00.01, 03.00.13, 04.00.0x là mã tạm.
+ */
+export const TEN_CHUC_NANG: Record<string, string> = {
+  // 01 — Quản lý hành chính (N1)
+  '01.01.01': 'Lập phiếu đề xuất',
+  '01.01.04': 'Lập phiếu đăng ký',
+  '01.02.01': 'Lập phiếu tiến độ',
+  '01.03.01': 'Lập phiếu nghiệm thu',
+  // 02 — Quản lý vòng đời đề tài (N2)
+  '02.01.02': 'Thẩm định phiếu đề xuất',
+  '02.01.05': 'Thẩm định phiếu đăng ký',
+  '02.01.06': 'Cập nhật đăng ký (sinh kế hoạch tiến độ)',
+  '02.02.02': 'Thẩm định phiếu tiến độ',
+  '02.03.02': 'Thẩm định phiếu nghiệm thu',
+  '02.00.01': 'Sửa hồ sơ đề tài',
+  // 03 — Chức năng hệ thống
+  '03.00.01': 'Đăng nhập, đăng xuất',
+  '03.00.02': 'Kiểm tra quyền truy cập',
+  '03.00.03': 'Cấu hình nhật ký',
+  '03.00.04': 'Quản lý tài khoản',
+  '03.00.05': 'Cấp quyền (đổi nhóm)',
+  '03.00.06': 'Theo dõi, thu hồi phiên',
+  '03.00.07': 'Khóa, mở khóa tài khoản',
+  '03.00.08': 'Danh mục khoa, viện, trung tâm',
+  '03.00.09': 'Danh mục đơn vị',
+  '03.00.10': 'Sao lưu và kiểm tra sao lưu',
+  '03.00.11': 'Tra cứu đề tài',
+  '03.00.12': 'Truy xuất báo cáo',
+  '03.00.13': 'Quản lý năm học',
+  // 04 — Hỗ trợ ra quyết định
+  '04.00.01': 'Xem cảnh báo tiến độ',
+  '04.00.02': 'Mở kiểm tra tại chỗ',
+  '04.00.03': 'Kết luận kiểm tra tại chỗ'
+};
+
+/** Tên chức năng theo mã; mã chưa có trong bảng thì trả lại chính mã. */
+export const tenChucNang = (ma: unknown): string => TEN_CHUC_NANG[String(ma ?? '')] ?? String(ma ?? '');

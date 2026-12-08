@@ -111,3 +111,19 @@ function FormLapDeXuat({ onXong, onHuy }: { onXong: (ma: string) => void; onHuy:
     </div>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (DeXuat.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thêm cột vào bảng chi tiết phiếu (trong cotChiTiet):
+ *    { tieuDe: 'Yêu cầu', o: (d) => <div className="o-dai">{d.YeuCau}</div> },
+ *    (Bớt cột: xóa 1 phần tử trong cotChiTiet hoặc cotDanhSachThem)
+ *
+ * 2) Bắt buộc nhập thêm 1 trường trên form lập phiếu (FormLapDeXuat):
+ *    - Đổi <Truong nhan="Bộ môn"> thành <Truong nhan="Bộ môn" batBuoc>
+ *    - Trong truongSua thêm batBuoc: true (và ở DeXuatController.cs đổi TuyChon -> BatBuoc)
+ *
+ * 3) Kiểm tra nhanh trên FE trước khi gửi (đầu hàm gui()):
+ *    if (dong.some((d) => d.TenDeTai.trim().length < 10)) { ... }
+ * ===================================================================== */

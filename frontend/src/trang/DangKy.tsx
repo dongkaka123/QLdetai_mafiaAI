@@ -132,3 +132,17 @@ function FormLapDangKy({ onXong, onHuy }: { onXong: (ma: string) => void; onHuy:
     </div>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (DangKy.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thêm / bớt cột bảng chi tiết (trong cotChiTiet) hoặc danh sách (cotDanhSachThem):
+ *    { tieuDe: 'Nhận xét', o: (d) => d.NhanXetThamDinh },
+ *
+ * 2) Thêm nhãn tổng số đề tài có thể đăng ký trên FormLapDangKy:
+ *    <span className="thong-tin-phu">Có <b>{ds.duLieu?.length ?? 0}</b> đề tài chờ đăng ký</span>
+ *
+ * 3) Validate nhanh điểm / học viên ở FE (đầu hàm gui(), API vẫn kiểm tra chính ở DangKyController.cs):
+ *    if (daChon.some(([, v]) => !v.HocVien.trim())) { ... }
+ * ===================================================================== */

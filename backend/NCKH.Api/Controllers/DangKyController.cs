@@ -266,3 +266,17 @@ SELECT d.ID_DeTai, v.Dot,
         return Ok(kq);
     }
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH BACKEND (DangKyController.cs)
+ * ---------------------------------------------------------------------
+ * 1) Validate thêm cho điểm hoặc danh sách học viên trong LapPhieu / SuaPhieu:
+ *    if (diem < nam.DiemToiThieu)
+ *        throw LoiNghiepVu.NhapSai($"Điểm TBNH phải đạt tối thiểu {DinhDang.Diem(nam.DiemToiThieu)}.");
+ *    if (dsHocVien.Count < 1)
+ *        throw LoiNghiepVu.NhapSai("Phải có ít nhất 1 học viên thực hiện.");
+ *
+ * 2) Thêm tham số lọc mới ở DanhSach([FromQuery] string? locMoi):
+ *    - Thêm điều kiện AND (@locMoi IS NULL OR ...) trong câu SQL của DanhSach.
+ * ===================================================================== */

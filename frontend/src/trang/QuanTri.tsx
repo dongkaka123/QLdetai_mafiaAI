@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { api, layTatCaTrang, thamSo, type Dong, type TrangDuLieu } from '../api';
-import { diem, docSo, ngay, ngayGio, so } from '../dinhDang';
+import { diem, docSo, ngay, ngayGio, so, TEN_CHUC_NANG } from '../dinhDang';
 import { useQuyen } from '../phien';
 import {
-  Bang, HopLoi, HopThoai, PhanTrang, Tab, The, Truong, usePhanTrang, useTai, useThucHien, useXacNhan, xoaBoNhoDanhMuc
+  Bang, HopLoi, HopThoai, OChucNang, PhanTrang, Tab, The, Truong, usePhanTrang, useTai, useThucHien, useXacNhan, xoaBoNhoDanhMuc
 } from '../thanhPhan';
 
 type MaTab = 'taikhoan' | 'nhom' | 'phien' | 'danhmuc' | 'namhoc' | 'nhatky' | 'cauhinh';
@@ -497,7 +497,12 @@ function TabNhatKy() {
             {(tk.duLieu ?? []).map((t) => <option key={t.ID_NguoiDung} value={t.ID_NguoiDung}>{t.TenDangNhap}</option>)}
           </select>
         </label>
-        <label className="truong ngang"><span>Mã chức năng</span><input className="o-ngan" value={loc.maChucNang} placeholder="vd. 03.00.01" onChange={(e) => dat({ maChucNang: e.target.value })} /></label>
+        <label className="truong ngang"><span>Chức năng</span>
+          <select value={loc.maChucNang} onChange={(e) => dat({ maChucNang: e.target.value })}>
+            <option value="">Tất cả</option>
+            {Object.entries(TEN_CHUC_NANG).map(([ma, ten]) => <option key={ma} value={ma}>{ten} ({ma})</option>)}
+          </select>
+        </label>
         <label className="truong ngang"><span>Hành động</span>
           <select value={loc.hanhDong} onChange={(e) => dat({ hanhDong: e.target.value })}>
             <option value="">Tất cả</option>
@@ -517,7 +522,7 @@ function TabNhatKy() {
           { tieuDe: 'STT', o: (d) => d.ID_NhatKy, canPhai: true },
           { tieuDe: 'Thời gian', o: (d) => ngayGio(d.ThoiGian) },
           { tieuDe: 'Người dùng', o: (d) => d.TenDangNhap ?? d.ID_NguoiDung },
-          { tieuDe: 'Chức năng', o: (d) => d.MaChucNang },
+          { tieuDe: 'Chức năng', o: (d) => <OChucNang ma={d.MaChucNang} /> },
           { tieuDe: 'Đối tượng', o: (d) => d.DoiTuong },
           { tieuDe: 'Hành động', o: (d) => d.HanhDong },
           { tieuDe: 'Kết quả', o: (d) => <span className={`nhan ${d.KetQua === 'Thành công' ? 'xanh' : 'do'}`}>{d.KetQua}</span> },
@@ -609,3 +614,20 @@ function TabCauHinh() {
     </>
   );
 }
+
+
+/* =====================================================================
+ * MẪU THAM KHẢO CHỈNH NHANH GIAO DIỆN (QuanTri.tsx)
+ * ---------------------------------------------------------------------
+ * 1) Thêm / bớt cột ở bất kỳ tab nào (Tài khoản, Phiên, Khoa, Đơn vị, Năm học, Nhật ký):
+ *    Chỉnh mảng cot={[ ... ]} trong <Bang /> của tab tương ứng.
+ *
+ * 2) Thêm nhãn tổng trên đầu thẻ hoặc thanh lọc:
+ *    <span className="thong-tin-phu">Tổng: <b>{ds.duLieu?.tongSo ?? 0}</b> bản ghi</span>
+ *
+ * 3) Thêm dòng Tổng ở chân bảng:
+ *    chan={ds.duLieu && <tr><td colSpan={4}><b>Tổng</b></td><td className="phai"><b>{ds.duLieu.tongSo}</b></td></tr>}
+ *
+ * 4) Thêm bộ lọc mới vào tab Nhật ký / Tài khoản:
+ *    - Thêm trường vào state loc -> truyền trong thamSo({ ... }) -> thêm [FromQuery] tương ứng ở QuanTriController.cs
+ * ===================================================================== */
